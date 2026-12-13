@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>EduBuddy AI — Personal Learning OS</title>
+  <style>
+    :root {
+      --bg: #070b16;
+      --panel: #10182a;
+      --panel2: #151f35;
+      --text: #f6f8ff;
+      --muted: #98a6c5;
+      --line: #263450;
+      --violet: #7c5cff;
+      --cyan: #27d7c1;
+      --green: #38d98b;
+      --yellow: #ffd166;
+      --red: #ff6d7d;
+      --shadow: 0 18px 60px #0008;
+      --r: 22px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0, #26376b44, transparent 32%), radial-gradient(circle at 0 100%, #3d1d5640, transparent 28%), var(--bg);
+      color: var(--text);
+      font: 15px Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .tiny {
+      font-size: 12px
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-weight: 800;
+      font-size: 10px;
+      color: #b8c3e2
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 10px 30px #7c5cff33
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--violet), #4f8cff);
+      color: #fff;
+      font-weight: 850;
+      box-shadow: 0 10px 28px #5c6cff24
+    }
+
+    .btn.green {
+      background: linear-gradient(135deg, #159d68, var(--green))
+    }
+
+    .btn.alt {
+      background: #ffffff08;
+      border: 1px solid var(--line);
+      box-shadow: none
+    }
+
+    .btn.danger {
+      background: #ff5b6d18;
+      border: 1px solid #ff5b6d44;
+      color: #ffb4bd;
+      box-shadow: none
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .card,
+    .box {
+      background: linear-gradient(145deg, #121b30ee, #0d1426ee);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow)
+    }
+
+    .card {
+      padding: 20px
+    }
+
+    .field {
+      display: grid;
+      gap: 6px
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #c0cae3
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      background: #070d1b;
+      color: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: 0
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--violet)
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .grid {
+      display: grid;
+      gap: 15px
+    }
+
+    .g2 {
+      grid-template-columns: 1.2fr .8fr
+    }
+
+    .g3 {
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #ffffff06;
+      color: #d3daf0
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #27d7c118;
+      color: #76f1dd;
+      font-size: 10px;
+      font-weight: 850
+    }
+
+    .error {
+      color: #ff9fa9;
+      font-size: 13px
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 99px;
+      background: #ffffff0b;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width .5s
+    }
+
+    .stat {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #ffffff05
+    }
+
+    .stat b {
+      font-size: 21px
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      margin-top: 3px
+    }
+
+    .list {
+      display: grid;
+      gap: 9px
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #ffffff04
+    }
+
+    .list-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px
+    }
+
+    .section {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 25px 0 12px
+    }
+
+    .section h2,
+    .section h3 {
+      margin: 0 0 4px
+    }
+
+    /* auth */
+    #auth {
+      min-height: 100svh;
+      font-display: grid;
+      place-items: center;
+      padding: 18px
+    }
+
+    .auth-wrap {
+      width: min(1040px, 100%);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px
+    }
+
+    .auth-hero {
+      padding: 30px;
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .auth-hero h1 {
+      font-size: clamp(38px, 6vw, 70px);
+      line-height: .98;
+      margin: 16px 0
+    }
+
+    .auth-hero .feature {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ffffff0b
+    }
+
+    .auth-form {
+      padding: 25px
+    }
+
+    .demo-row {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #ffffff04
+    }
+
+    .demo-row button {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: none;
+      color: #fff
+    }
+
+    .wizard-head {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0
+    }
+
+    .wizard-dot {
+      height: 5px;
+      flex: 1;
+      border-radius: 99px;
+      background: #ffffff10
+    }
+
+    .wizard-dot.on {
+      background: linear-gradient(90deg, var(--violet), var(--cyan))
+    }
+
+    .skill-choice {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 9px;
+      align-items: center
+    }
+
+    .skill-choice input {
+      padding: 9px
+    }
+
+    /* app */
+    #app {
+      display: none;
+      min-height: 100svh
+    }
+
+    .side {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 245px;
+      padding: 18px 13px;
+      background: #080d18e8;
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      z-index: 20
+    }
+
+    .side .brand {
+      padding: 4px 7px 22px
+    }
+
+    .nav {
+      display: grid;
+      gap: 5px
+    }
+
+    .nav button {
+      border: 0;
+      background: none;
+      color: #aeb9d2;
+      text-align: left;
+      padding: 12px;
+      border-radius: 13px
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: #7c5cff17;
+      color: #fff
+    }
+
+    .side-profile {
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      bottom: 15px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #ffffff05
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      font-weight: 900
+    }
+
+    .main {
+      margin-left: 245px;
+      padding: 22px;
+      max-width: 1450px
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px
+    }
+
+    .page {
+      display: none
+    }
+
+    .page.active {
+      display: block;
+      animation: up .2s ease
+    }
+
+    @keyframes up {
+      from {
+        opacity: .35;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .hero {
+      padding: 24px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: radial-gradient(circle at 85% 10%, #27d7c125, transparent 30%), linear-gradient(135deg, #725cff25, #25d7c30a)
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.02;
+      margin: 12px 0
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px
+    }
+
+    .mission {
+      display: grid;
+      gap: 9px
+    }
+
+    .mission-item {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #ffffff04
+    }
+
+    .mission-item .ico {
+      font-size: 20px
+    }
+
+    .path {
+      display: flex;
+      align-items: flex-start;
+      overflow: auto;
+      padding: 12px 4px 20px
+    }
+
+    .node {
+      min-width: 150px;
+      text-align: center
+    }
+
+    .node .circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff16;
+      background: #111a2f;
+      font-size: 25px
+    }
+
+    .node.done .circle {
+      background: linear-gradient(135deg, #10895b, #3bdc91);
+      border-color: #74f3b5
+    }
+
+    .node.active .circle {
+      background: linear-gradient(135deg, var(--violet), #468cff);
+      border-color: #c7beff
+    }
+
+    .node.lock .circle {
+      opacity: .4
+    }
+
+    .node small {
+      display: block;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .connector {
+      height: 3px;
+      min-width: 34px;
+      margin-top: 33px;
+      background: linear-gradient(90deg, var(--green), var(--violet));
+      opacity: .5
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px
+    }
+
+    .skill {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #ffffff04
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px
+    }
+
+    .skill-head span {
+      color: var(--muted)
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #ffffff04
+    }
+
+    .phase-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #7c5cff18;
+      font-size: 20px
+    }
+
+    .status {
+      padding: 6px 9px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 850;
+      background: #ffffff09;
+      color: #9da8c1
+    }
+
+    .status.active {
+      background: #ffd16618;
+      color: #ffdb7a
+    }
+
+    .status.done {
+      background: #38d98b18;
+      color: #7cf0b3
+    }
+
+    .lesson-wrap {
+      max-width: 850px;
+      margin: auto
+    }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .lesson-progress {
+      display: flex;
+      gap: 5px;
+      margin: 16px 0
+    }
+
+    .lesson-progress i {
+      height: 6px;
+      flex: 1;
+      border-radius: 99px;
+      background: #ffffff0b
+    }
+
+    .lesson-progress i.on {
+      background: linear-gradient(90deg, var(--violet), var(--cyan))
+    }
+
+    .challenge {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 0, #27d7c114, transparent 45%), #ffffff03
+    }
+
+    .answers {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    .answer {
+      border: 1px solid var(--line);
+      background: #ffffff05;
+      color: #fff;
+      text-align: left;
+      padding: 14px;
+      border-radius: 14px
+    }
+
+    .answer.correct {
+      border-color: #38d98b88;
+      background: #38d98b12
+    }
+
+    .answer.wrong {
+      border-color: #ff6d7d88;
+      background: #ff6d7d12
+    }
+
+    .feedback {
+      margin-top: 13px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #ffffff05
+    }
+
+    .hearts {
+      color: #ff7180;
+      letter-spacing: 2px
+    }
+
+    .xp {
+      color: #ffd875;
+      font-weight: 900
+    }
+
+    .report-hero {
+      padding: 22px;
+      border: 1px solid #27d7c133;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #27d7c310, #7c5cff10)
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 25px 1fr;
+      gap: 12px
+    }
+
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 5px;
+      background: var(--cyan);
+      box-shadow: 0 0 0 5px #27d7c112
+    }
+
+    .timeline-line {
+      width: 2px;
+      background: #ffffff12;
+      height: 100%;
+      margin: 3px 0 0 5px
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 100;
+      padding: 13px 16px;
+      border-radius: 13px;
+      background: #111a30;
+      border: 1px solid var(--line);
+      display: none
+    }
+
+    .toast.show {
+      display: block
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: 16px;
+      background: #02050dbd;
+      backdrop-filter: blur(8px)
+    }
+
+    .modal.show {
+      display: grid
+    }
+
+    .modal-box {
+      width: min(720px, 100%);
+      max-height: 90svh;
+      overflow: auto
+    }
+
+    .bottom {
+      display: none
+    }
+
+    @media(max-width:900px) {
+      .auth-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .auth-hero {
+        min-height: auto;
+        padding: 24px
+      }
+
+      .auth-form {
+        padding: 20px
+      }
+
+      .side {
+        display: none
+      }
+
+      .main {
+        margin: 0;
+        padding: 15px 13px 92px
+      }
+
+      .bottom {
+        position: fixed;
+        display: flex;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        z-index: 30;
+        justify-content: space-around;
+        padding: 7px;
+        background: #0d1428ed;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        backdrop-filter: blur(18px)
+      }
+
+      .bottom button {
+        border: 0;
+        background: none;
+        color: #aab5d0;
+        padding: 7px 9px;
+        font-size: 11px
+      }
+
+      .bottom button.active {
+        color: #fff
+      }
+
+      .g2,
+      .g3 {
+        grid-template-columns: 1fr
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr
+      }
+
+      .topbar .why {
+        display: none
+      }
+
+      .auth-hero h1 {
+        font-size: 42px
+      }
+    }
+
+    @media(max-width:520px) {
+      .card {
+        padding: 16px
+      }
+
+      .phase {
+        grid-template-columns: 42px 1fr
+      }
+
+      .phase .status {
+        grid-column: 2;
+        width: max-content
+      }
+
+      .hero {
+        min-height: 245px
+      }
+
+      .mission-item {
+        grid-template-columns: 34px 1fr
+      }
+
+      .mission-item .tag {
+        grid-column: 2;
+        width: max-content
+      }
+
+      .lesson-top .btn {
+        padding: 9px 11px
+      }
+
+      .auth {
+        padding: 0
+      }
+
+      .auth-hero {
+        padding: 20px
+      }
+
+      .auth-form {
+        padding: 17px
+      }
+
+      .section {
+        margin-top: 21px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="auth">
+    <div class="auth-wrap">
+      <section class="box auth-hero">
+        <div class="brand">
+          <div class="logo">E</div>
+          <div><b>EduBuddy AI</b>
+            <div class="muted tiny">Personal Learning OS</div>
+          </div>
+        </div>
+        <div class="eyebrow" style="margin-top:34px">Built around the learner — not a demo student</div>
+        <h1>Your skills.<br>Your roadmap.<br>Your next win.</h1>
+        <p class="muted">EduBuddy starts with the learner record that already exists: education, institution, target
+          job, skills and previous sessions. Every completed session becomes new evidence for the next recommendation.
+        </p>
+        <div class="stack" style="margin-top:12px">
+          <div class="feature"><span>🧭</span>
+            <div><b>Personal roadmap</b>
+              <div class="muted tiny">Weighted around the learner's target role.</div>
+            </div>
+          </div>
+          <div class="feature"><span>🎮</span>
+            <div><b>Duolingo-style sessions</b>
+              <div class="muted tiny">Short lessons, hearts, XP, streaks and adaptive practice.</div>
+            </div>
+          </div>
+          <div class="feature"><span>📋</span>
+            <div><b>Report after every session</b>
+              <div class="muted tiny">What improved, what needs work and what comes next.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="box auth-form">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 id="authTitle" style="margin:0">Sign in</h2>
+            <div id="authSub" class="muted tiny">Open an existing learner record</div>
+          </div><button class="btn alt" id="authToggle" type="button">Create profile</button>
+        </div>
+        <div id="loginPanel" style="margin-top:20px">
+          <form id="loginForm" class="stack">
+            <div class="field"><label>Username or email</label><input id="loginId" required placeholder="e.g. ramya">
+            </div>
+            <div class="field"><label>PIN</label><input id="loginPin" required type="password" inputmode="numeric"
+                maxlength="8" placeholder="••••"></div>
+            <div id="loginError" class="error"></div><button class="btn" type="submit">ENTER EDU BUDDY →</button>
+          </form>
+        </div>
+        <div id="createPanel" class="hidden" style="margin-top:20px">
+          <div class="wizard-head"><i class="wizard-dot on"></i><i class="wizard-dot"></i><i class="wizard-dot"></i><i
+              class="wizard-dot"></i></div>
+          <form id="profileForm">
+            <div class="wizard-step" data-step="0">
+              <div class="eyebrow">Step 1 of 4</div>
+              <h3 style="margin:7px 0">Who are you?</h3>
+              <p class="muted tiny">Create the learner identity that future recommendations will use.</p>
+              <div class="stack">
+                <div class="field"><label>Full name</label><input id="pName" required placeholder="Your name"></div>
+                <div class="field"><label>Username</label><input id="pUser" required placeholder="unique username">
+                </div>
+                <div class="field"><label>PIN</label><input id="pPin" required type="password" inputmode="numeric"
+                    minlength="4" maxlength="8" placeholder="Create a 4–8 digit PIN"></div>
+              </div>
+            </div>
+            <div class="wizard-step hidden" data-step="1">
+              <div class="eyebrow">Step 2 of 4</div>
+              <h3 style="margin:7px 0">Education context</h3>
+              <p class="muted tiny">A learner can be in college, school or learning independently.</p>
+              <div class="stack">
+                <div class="field"><label>Learning stage</label><select id="pStage">
+                    <option>College / University</option>
+                    <option>School</option>
+                    <option>Self-learning / Free learner</option>
+                  </select></div>
+                <div class="field"><label>Degree / class</label><input id="pDegree"
+                    placeholder="B.Tech / Class 12 / Self-taught"></div>
+                <div class="field"><label>College / school / platform</label><input id="pOrg"
+                    placeholder="Institution or Independent learner"></div>
+              </div>
+            </div>
+            <div class="wizard-step hidden" data-step="2">
+              <div class="eyebrow">Step 3 of 4</div>
+              <h3 style="margin:7px 0">Where are you going?</h3>
+              <p class="muted tiny">Your target role controls which gaps receive more weight.</p>
+              <div class="stack">
+                <div class="field"><label>Target job</label><input id="pCareer" required
+                    placeholder="Junior Backend Engineer"></div>
+                <div class="field"><label>Optional focus</label><input id="pFocus"
+                    placeholder="e.g. backend APIs, data analysis, frontend"></div>
+              </div>
+              <div class="pills" style="margin-top:12px"><button type="button" class="pill rolePick">Junior Backend
+                  Engineer</button><button type="button" class="pill rolePick">Software Developer</button><button
+                  type="button" class="pill rolePick">Data Analyst</button><button type="button"
+                  class="pill rolePick">Frontend Developer</button></div>
+            </div>
+            <div class="wizard-step hidden" data-step="3">
+              <div class="eyebrow">Step 4 of 4</div>
+              <h3 style="margin:7px 0">What can you already do?</h3>
+              <p class="muted tiny">These become the starting records. You can edit them later.</p>
+              <div id="skillInputs" class="stack"></div>
+            </div>
+            <div id="profileError" class="error" style="margin-top:10px"></div>
+            <div class="row" style="justify-content:space-between;margin-top:17px"><button class="btn alt" id="prevStep"
+                type="button">BACK</button><button class="btn" id="nextStep" type="button">NEXT →</button><button
+                class="btn green hidden" id="finishProfile" type="submit">CREATE MY PATH →</button></div>
+          </form>
+        </div>
+        <div style="margin-top:22px" class="demo-row"><b>Try existing learner records</b>
+          <div class="muted tiny" style="margin:4px 0 10px">Local demo accounts — PIN is 1234.</div>
+          <div id="demoUsers" class="stack"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div><b>EduBuddy AI</b>
+          <div class="muted tiny">Adaptive learning</div>
+        </div>
+      </div>
+      <nav id="sideNav" class="nav"></nav>
+      <div class="side-profile">
+        <div class="row">
+          <div id="sideAvatar" class="avatar">L</div>
+          <div><b id="sideName">Learner</b>
+            <div id="sideMeta" class="muted tiny"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="muted tiny" id="crumb">Today</div>
+        </div>
+        <div class="row"><button class="btn alt why" id="whyBtn" type="button">✦ Why this?</button><button
+            class="btn alt" id="switchBtn" type="button">Switch learner</button></div>
+      </div>
+      <section id="home" class="page"></section>
+      <section id="learn" class="page"></section>
+      <section id="roadmap" class="page"></section>
+      <section id="skills" class="page"></section>
+      <section id="reports" class="page"></section>
+      <section id="profile" class="page"></section>
+      <section id="lesson" class="page"></section>
+    </main>
+    <nav id="bottomNav" class="bottom"></nav>
+  </div>
+  <div id="modal" class="modal">
+    <div id="modalBox" class="modal-box card"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORE = 'edubuddy_v5';
+    const BASE_SKILLS = ['Python', 'DSA', 'SQL', 'Web Development', 'Problem Solving', 'Communication', 'Git/GitHub', 'Backend', 'JavaScript', 'Math/Statistics'];
+    const ROLE_WEIGHTS = {
+      'Junior Backend Engineer': { Backend: 1.6, Python: 1.35, DSA: 1.25, SQL: 1.2, 'Problem Solving': 1.2, 'Git/GitHub': 1, Communication: .85 },
+      'Software Developer': { Python: 1.2, DSA: 1.3, 'Problem Solving': 1.35, 'Web Development': 1, 'Git/GitHub': 1, Communication: 1 },
+      'Frontend Developer': { 'Web Development': 1.55, JavaScript: 1.45, 'Problem Solving': 1, 'Git/GitHub': 1, Communication: .85, DSA: .7 },
+      'Data Analyst': { SQL: 1.55, Python: 1.25, 'Problem Solving': 1.2, 'Math/Statistics': 1.15, Communication: 1, 'Git/GitHub': .7 },
+      'AI/ML Engineer': { Python: 1.45, DSA: 1.1, 'Problem Solving': 1.25, 'Math/Statistics': 1.5, SQL: 1, Communication: .8 }
+    };
+    const SEED = {
+      thara: { name: 'Thara', username: 'thara', pin: '1234', stage: 'College / University', degree: 'BSc Artificial Intelligence', org: 'Demo University', career: 'Software Developer', focus: 'Problem solving', skills: { Python: 72, DSA: 48, SQL: 61, 'Web Development': 67, 'Problem Solving': 54, Communication: 45, 'Git/GitHub': 70, Backend: 32 }, xp: 1240, streak: 7, hearts: 5, level: 8, sessions: 3, history: [], preferences: ['Visual', 'Practice'] },
+      ravi: { name: 'Ravi', username: 'ravi', pin: '1234', stage: 'College / University', degree: 'B.Tech Computer Science', org: 'Tech Institute', career: 'Junior Backend Engineer', focus: 'Backend APIs', skills: { Python: 58, DSA: 34, SQL: 52, 'Web Development': 38, 'Problem Solving': 42, Communication: 61, 'Git/GitHub': 48, Backend: 25 }, xp: 620, streak: 4, hearts: 5, level: 4, sessions: 2, history: [], preferences: ['Practice'] }
+    };
+    let db = load(); let current = null; let wizardStep = 0; let lesson = {};
+    function load() { try { const x = JSON.parse(localStorage.getItem(STORE)); if (x && typeof x === 'object') return x } catch (e) { } localStorage.setItem(STORE, JSON.stringify(SEED)); return structuredClone(SEED) }
+    function save() { localStorage.setItem(STORE, JSON.stringify(db)) }
+    function u() { return db[current] }
+    function esc(v) { return String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])) }
+    function pct(v) { return Math.max(0, Math.min(100, Math.round(Number(v) || 0))) }
+    function avgSkills() { const a = Object.values(u().skills); return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0 }
+    function roleWeights() { const c = u().career; for (const k of Object.keys(ROLE_WEIGHTS)) if (c.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(c.toLowerCase())) return ROLE_WEIGHTS[k]; const w = { ...ROLE_WEIGHTS['Software Developer'] }; const c2 = c.toLowerCase(); if (/data|analyst|bi/.test(c2)) { w.SQL = 1.5; w.Python = 1.3; w['Math/Statistics'] = 1.2 } if (/front|ui|web/.test(c2)) { w['Web Development'] = 1.55; w.JavaScript = 1.4 } if (/back|api|server/.test(c2)) { w.Backend = 1.6; w.Python = 1.35; w.SQL = 1.2 } if (/ai|ml|machine/.test(c2)) { w.Python = 1.45; w['Math/Statistics'] = 1.45 } return w }
+    function gaps() { const w = roleWeights(); return Object.entries(w).map(([skill, weight]) => ({ skill, weight, score: u().skills[skill] ?? 0, gap: (100 - (u().skills[skill] ?? 0)) * weight })).sort((a, b) => b.gap - a.gap) }
+    function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window.__toast); window.__toast = setTimeout(() => el.classList.remove('show'), 2400) }
+    function card(x) { return `<div class="card">${x}</div>` }
+    function nav() { return [['home', '🏠', 'Today'], ['learn', '🎮', 'Learn'], ['roadmap', '🧭', 'Roadmap'], ['skills', '📊', 'Skills'], ['reports', '📋', 'Reports'], ['profile', '👤', 'Profile']] }
+    function renderNav() { const items = nav(); document.getElementById('sideNav').innerHTML = items.map(x => `<button type="button" data-page="${x[0]}">${x[1]} &nbsp; ${x[2]}</button>`).join(''); document.getElementById('bottomNav').innerHTML = items.slice(0, 5).map(x => `<button type="button" data-page="${x[0]}">${x[1]}<br>${x[2]}</button>`).join(''); document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => go(b.dataset.page)) }
+    function go(page) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(page).classList.add('active'); document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page)); document.getElementById('crumb').textContent = 'EduBuddy / ' + (nav().find(x => x[0] === page)?.[2] || 'Session'); renderPage(page); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+    function renderPage(p) { ({ home: renderHome, learn: renderLearn, roadmap: renderRoadmap, skills: renderSkills, reports: renderReports, profile: renderProfile, lesson: renderLesson })[p]?.() }
+    function enter(key) { current = key; const x = u(); document.getElementById('auth').style.display = 'none'; document.getElementById('app').style.display = 'block'; document.getElementById('sideName').textContent = x.name; document.getElementById('sideMeta').textContent = x.degree + ' · ' + x.career; document.getElementById('sideAvatar').textContent = (x.name[0] || 'L').toUpperCase(); renderNav(); go('home') }
+    function leave() { current = null; document.getElementById('app').style.display = 'none'; document.getElementById('auth').style.display = 'grid'; renderDemoUsers(); resetAuth() }
+    function renderDemoUsers() { document.getElementById('demoUsers').innerHTML = Object.values(db).slice(0, 6).map(x => `<div class="demo-row"><button data-demo="${esc(x.username)}" type="button"><b>${esc(x.name)}</b><div class="muted tiny">${esc(x.degree)} · ${esc(x.career)}</div></button></div>`).join(''); document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { document.getElementById('loginId').value = b.dataset.demo; document.getElementById('loginPin').value = '1234'; document.getElementById('loginForm').requestSubmit() }) }
+    function resetAuth() { document.getElementById('loginPanel').classList.remove('hidden'); document.getElementById('createPanel').classList.add('hidden'); document.getElementById('authTitle').textContent = 'Sign in'; document.getElementById('authSub').textContent = 'Open an existing learner record'; document.getElementById('authToggle').textContent = 'Create profile'; wizardStep = 0; updateWizard() }
+    function showCreate() { document.getElementById('loginPanel').classList.add('hidden'); document.getElementById('createPanel').classList.remove('hidden'); document.getElementById('authTitle').textContent = 'Create learner profile'; document.getElementById('authSub').textContent = 'Build a new adaptive record'; updateWizard() }
+    document.getElementById('authToggle').onclick = () => document.getElementById('createPanel').classList.contains('hidden') ? showCreate() : resetAuth();
+    function updateWizard() { document.querySelectorAll('.wizard-step').forEach((s, i) => s.classList.toggle('hidden', i !== wizardStep)); document.querySelectorAll('.wizard-dot').forEach((d, i) => d.classList.toggle('on', i <= wizardStep)); document.getElementById('prevStep').disabled = wizardStep === 0; document.getElementById('nextStep').classList.toggle('hidden', wizardStep === 3); document.getElementById('finishProfile').classList.toggle('hidden', wizardStep !== 3); if (wizardStep === 3) buildSkillInputs() }
+    function buildSkillInputs() { const wrap = document.getElementById('skillInputs'); if (wrap.dataset.ready === '1') return; wrap.innerHTML = BASE_SKILLS.map(s => `<div class="skill-choice"><div><b>${esc(s)}</b><div class="bar" style="margin-top:6px"><i id="preview-${s.replace(/[^a-z]/gi, '')}" style="width:0%"></i></div></div><input class="newSkill" data-skill="${esc(s)}" type="number" min="0" max="100" value="0" aria-label="${esc(s)} skill level"></div>`).join(''); wrap.dataset.ready = '1' }
+    document.getElementById('nextStep').onclick = () => { const err = document.getElementById('profileError'); err.textContent = ''; if (wizardStep === 0 && !document.getElementById('pName').value.trim()) return err.textContent = 'Enter your name.'; if (wizardStep === 0 && !document.getElementById('pUser').value.trim()) return err.textContent = 'Choose a username.'; if (wizardStep === 0 && !/^\d{4,8}$/.test(document.getElementById('pPin').value.trim())) return err.textContent = 'PIN must be 4–8 digits.'; if (wizardStep === 2 && !document.getElementById('pCareer').value.trim()) return err.textContent = 'Enter the job you are preparing for.'; wizardStep++; updateWizard() }; document.getElementById('prevStep').onclick = () => { if (wizardStep > 0) { wizardStep--; updateWizard() } };
+    document.addEventListener('input', e => { if (e.target.classList.contains('newSkill')) { const id = 'preview-' + e.target.dataset.skill.replace(/[^a-z]/gi, ''); const bar = document.getElementById(id); if (bar) bar.style.width = pct(e.target.value) + '%' } });
+    document.querySelectorAll('.rolePick').forEach(b => b.onclick = () => document.getElementById('pCareer').value = b.textContent.trim());
+    document.getElementById('profileForm').onsubmit = e => { e.preventDefault(); const username = document.getElementById('pUser').value.trim().toLowerCase().replace(/\s+/g, '-'); if (db[username]) return document.getElementById('profileError').textContent = 'That username already exists.'; const skills = {}; document.querySelectorAll('.newSkill').forEach(i => { const v = pct(i.value); if (v > 0) skills[i.dataset.skill] = v }); if (!Object.keys(skills).length) skills.Python = 10; const x = { name: document.getElementById('pName').value.trim(), username, pin: document.getElementById('pPin').value.trim(), stage: document.getElementById('pStage').value, degree: document.getElementById('pDegree').value.trim() || 'Not specified', org: document.getElementById('pOrg').value.trim() || 'Independent learner', career: document.getElementById('pCareer').value.trim(), focus: document.getElementById('pFocus').value.trim(), skills, xp: 0, streak: 0, hearts: 5, level: 1, sessions: 0, history: [], preferences: ['Visual', 'Practice'] }; db[username] = x; save(); toast('Profile created — building your first roadmap'); enter(username) };
+
+    document.getElementById('loginForm').onsubmit = e => { e.preventDefault(); const id = document.getElementById('loginId').value.trim().toLowerCase(), pin = document.getElementById('loginPin').value.trim(); const key = Object.keys(db).find(k => k === id || db[k].username.toLowerCase() === id || db[k].email?.toLowerCase() === id); if (!key || db[key].pin !== pin) return document.getElementById('loginError').textContent = 'Learner record not found or PIN is incorrect.'; document.getElementById('loginError').textContent = ''; enter(key) };
+
+    document.getElementById('switchBtn').onclick = leave; document.getElementById('whyBtn').onclick = openWhy;
+    function renderHome() { const x = u(), g = gaps()[0] || { skill: 'Problem Solving', score: 0 }; const levelXP = x.xp % 200; document.getElementById('home').innerHTML = `<div class="grid g2"><div class="card hero"><div class="eyebrow">Personalized for ${esc(x.name)}</div><h1>Ready for your next win? 👋</h1><p class="muted">You are preparing for <b>${esc(x.career)}</b>. Today's quest is selected from the skills already recorded for you.</p><div class="pills"><span class="pill">🎯 ${esc(x.career)}</span><span class="pill">🔥 ${x.streak} day streak</span><span class="pill">⭐ ${x.xp} XP</span></div><div style="margin-top:20px"><div class="row" style="justify-content:space-between"><b>Next priority</b><span class="muted">${esc(g.skill)} · ${g.score}%</span></div><div class="bar" style="margin-top:7px"><i style="width:${g.score}%"></i></div></div></div>${card(`<div class="eyebrow">Your learning energy</div><div class="stats" style="margin-top:12px"><div class="stat"><b>🔥 ${x.streak}</b><small>Streak</small></div><div class="stat"><b>⭐ ${x.xp}</b><small>XP</small></div><div class="stat"><b>❤️ ${x.hearts}</b><small>Hearts</small></div><div class="stat"><b>L${x.level}</b><small>Level</small></div></div><div style="margin-top:16px"><div class="row" style="justify-content:space-between"><b>Level progress</b><span class="muted">${levelXP}/200 XP</span></div><div class="bar" style="margin-top:7px"><i style="width:${levelXP / 2}%"></i></div></div>`)}</div><div class="section"><div><h2>Today's personalized quest</h2><div class="muted">About 8–10 minutes. Finish it and receive a report.</div></div><span class="tag">+120 XP</span></div>${card(`<div class="mission"><div class="mission-item"><div class="ico">🧠</div><div><b>Micro-lesson</b><div class="muted tiny">A concept selected for ${esc(g.skill)}.</div></div><span class="tag">2 min</span></div><div class="mission-item"><div class="ico">⚡</div><div><b>Adaptive quiz</b><div class="muted tiny">Correct → harder. Incorrect → easier practice.</div></div><span class="tag">3 min</span></div><div class="mission-item"><div class="ico">🎤</div><div><b>Teach-back</b><div class="muted tiny">Explain the idea in your own words.</div></div><span class="tag">2 min</span></div><div class="mission-item"><div class="ico">📋</div><div><b>Session report</b><div class="muted tiny">Your skill evidence and next recommendation update.</div></div><span class="tag">1 min</span></div></div><button class="btn" id="startQuest" style="width:100%;margin-top:14px" type="button">START TODAY'S QUEST →</button>`)}<div class="section"><div><h2>How EduBuddy decides</h2><div class="muted">The recommendation is explainable.</div></div></div><div class="grid g3">${card(`<h3>🎓 Learner record</h3><p class="muted tiny">${esc(x.degree)} · ${esc(x.org)}</p><button class="btn alt" type="button" onclick="go('profile')">View profile</button>`)}${card(`<h3>📊 Skill evidence</h3><p class="muted tiny">${Object.keys(x.skills).length} tracked skills · ${x.sessions} sessions</p><button class="btn alt" type="button" onclick="go('skills')">View skills</button>`)}${card(`<h3>🧭 Roadmap</h3><p class="muted tiny">Top gap: ${esc(g.skill)}. Weight changes with your target job.</p><button class="btn alt" type="button" onclick="go('roadmap')">View roadmap</button>`)}</div>`; document.getElementById('startQuest').onclick = startLesson }
+    function phases() { const gs = gaps().slice(0, 3); const main = gs[0]?.skill || 'Problem Solving'; return [['🌱', 'Foundation', 'Use your strongest existing skills', 'done'], ['🎯', main, 'Close the highest weighted gap', 'active'], ['🧩', 'Applied practice', 'Turn knowledge into evidence', 'active'], ['🛠️', 'Role project', 'Build a job-aligned project', 'locked'], ['💼', 'Interview readiness', 'Explain and solve role tasks', 'locked']] }
+    function renderLearn() { const gs = gaps(); document.getElementById('learn').innerHTML = `<div class="section"><div><h2>Learning path</h2><div class="muted">Your path changes when your evidence changes.</div></div><button class="btn" type="button" onclick="startLesson()">CONTINUE →</button></div>${card(`<div class="path">${phases().map((p, i) => `<div class="node ${p[3]}" ><div class="circle">${p[0]}</div><b>${esc(p[1])}</b><small>${esc(p[2])}</small></div>${i < 4 ? '<div class="connector"></div>' : ''}`).join('')}</div>`)}<div class="grid g2" style="margin-top:15px">${card(`<h3>Priority queue</h3><div class="list">${gs.slice(0, 5).map((g, i) => `<div class="list-item"><span><b>${i + 1}. ${esc(g.skill)}</b><small>${g.score}% current · role weight ${g.weight.toFixed(1)}</small></span><span class="tag">${i === 0 ? 'NOW' : 'NEXT'}</span></div>`).join('')}</div>`)}${card(`<h3>Adaptation rules</h3><div class="timeline"><div class="timeline-row"><div><div class="timeline-dot"></div></div><div><b>Strong answer</b><div class="muted tiny">Increase evidence and introduce a harder follow-up.</div><div class="timeline-line"></div></div></div><div class="timeline-row"><div><div class="timeline-dot"></div></div><div><b>Weak answer</b><div class="muted tiny">Spend a heart and create a simpler practice step.</div><div class="timeline-line"></div></div></div><div class="timeline-row"><div><div class="timeline-dot"></div></div><div><b>Session complete</b><div class="muted tiny">Write a report, update skills and rebuild the roadmap.</div></div></div></div>`)}</div>` }
+    function renderRoadmap() { const x = u(), gs = gaps(); document.getElementById('roadmap').innerHTML = `<div class="section"><div><h2>Your roadmap</h2><div class="muted">Generated from ${esc(x.name)}'s recorded skills for <b>${esc(x.career)}</b>.</div></div><button class="btn alt" type="button" onclick="rebuildRoadmap()">REBUILD</button></div><div class="grid g2">${card(`<h3>Current destination</h3><div class="report-hero"><div class="eyebrow">Target role</div><h2>${esc(x.career)}</h2><p class="muted tiny">${esc(x.focus || 'Personalized skill development')}</p><div class="row"><span class="pill">${esc(x.degree)}</span><span class="pill">${esc(x.org)}</span></div></div>`)}${card(`<h3>Biggest gap</h3><h2>${esc(gs[0]?.skill || '—')}</h2><p class="muted tiny">Current evidence: ${gs[0]?.score ?? 0}% · role weight: ${(gs[0]?.weight ?? 0).toFixed(1)}</p><div class="bar"><i style="width:${gs[0]?.score ?? 0}%"></i></div><button class="btn" style="margin-top:13px" type="button" onclick="startLesson()">WORK ON THIS →</button>`)}</div><div class="section"><div><h2>Roadmap phases</h2><div class="muted">Completed work feeds the next phase.</div></div></div><div class="stack">${phases().map((p, i) => `<div class="phase"><div class="phase-icon">${p[0]}</div><div><b>Phase ${i + 1} · ${esc(p[1])}</b><div class="muted tiny">${esc(p[2])}</div></div><span class="status ${p[3]}">${p[3] === 'done' ? 'Complete' : p[3] === 'active' ? 'Active' : 'Locked'}</span></div>`).join('')}</div><div class="section"><div><h2>Top role-weighted gaps</h2></div></div>${card(`<div class="list">${gs.slice(0, 6).map(g => `<div class="list-item"><span><b>${esc(g.skill)}</b><small>${g.score}% current · ${g.weight.toFixed(1)}× importance</small></span><b>${Math.round(g.gap)} gap</b></div>`).join('')}</div>`)}` }
+    function rebuildRoadmap() { toast('Recalculating from current learner evidence…'); setTimeout(() => { renderRoadmap(); renderHome(); toast('Roadmap rebuilt') }, 500) }
+    function renderSkills() { const x = u(); document.getElementById('skills').innerHTML = `<div class="section"><div><h2>Skill records</h2><div class="muted">These values are the source data for the roadmap.</div></div><button class="btn alt" type="button" onclick="editSkills()">EDIT RECORDS</button></div>${card(`<div class="skill-grid">${Object.entries(x.skills).map(([s, v]) => `<div class="skill"><div class="skill-head"><b>${esc(s)}</b><span>${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('')}</div>`)}<div class="grid g2" style="margin-top:15px">${card(`<h3>Average tracked evidence</h3><h1 style="margin:8px 0">${avgSkills()}%</h1><p class="muted tiny">This is not a final ability score. It is the evidence EduBuddy currently has.</p>`)}${card(`<h3>Next evidence to collect</h3><div class="list">${gaps().slice(0, 4).map((g, i) => `<div class="list-item"><span><b>${i === 0 ? '🎯 ' : ''}${esc(g.skill)}</b><small>Gap ${Math.round(g.gap)} · ${g.score}% current</small></span><span class="tag">${i === 0 ? 'Priority' : 'Queue'}</span></div>`).join('')}</div>`)}</div>` }
+    function editSkills() { const x = u(); document.getElementById('modalBox').innerHTML = `<div class="section" style="margin-top:0"><div><h2>Edit skill evidence</h2><div class="muted tiny">Update the record when you have new evidence.</div></div><button class="btn alt" onclick="closeModal()">Close</button></div><div class="stack">${BASE_SKILLS.map(s => `<div class="skill-choice"><b>${esc(s)}</b><input class="editSkill" data-skill="${esc(s)}" type="number" min="0" max="100" value="${x.skills[s] ?? 0}"></div>`).join('')}</div><div class="row" style="margin-top:16px"><button class="btn green" onclick="saveSkills()">SAVE & REBUILD</button><button class="btn alt" onclick="closeModal()">Cancel</button></div>`; document.getElementById('modal').classList.add('show') }
+    function saveSkills() { document.querySelectorAll('.editSkill').forEach(i => { const v = pct(i.value); if (v > 0) u().skills[i.dataset.skill] = v; else delete u().skills[i.dataset.skill] }); save(); closeModal(); renderSkills(); renderHome(); renderRoadmap(); toast('Skill evidence saved — roadmap updated') }
+    function renderReports() { const h = (u().history || []).slice().reverse(); document.getElementById('reports').innerHTML = `<div class="section"><div><h2>Session reports</h2><div class="muted">Every completed session becomes part of your learning record.</div></div><button class="btn" onclick="startLesson()">NEW SESSION</button></div>${h.length ? h.map(r => card(`<div class="row" style="justify-content:space-between"><div><b>${esc(r.topic)}</b><div class="muted tiny">${esc(r.date)} · ${esc(r.target)}</div></div><span class="xp">+${r.xp} XP</span></div><div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span>${esc(r.skill)}</span><b>${r.before}% → ${r.after}%</b></div><div class="bar"><i style="width:${r.after}%"></i></div></div><p class="muted tiny" style="margin-bottom:0">${esc(r.summary)}</p>`)).join('') : card(`<div class="report-hero"><h3>No report yet</h3><p class="muted tiny">Complete your first personalized session. EduBuddy will save the result here and use it for the next recommendation.</p><button class="btn" onclick="startLesson()">START FIRST SESSION</button></div>`)}` }
+    function renderProfile() { const x = u(); document.getElementById('profile').innerHTML = `<div class="section"><div><h2>Learning profile</h2><div class="muted">This is the context EduBuddy uses to personalize the experience.</div></div></div><div class="grid g2">${card(`<h3>👤 Learner</h3><div class="list"><div class="list-item"><span>Name</span><b>${esc(x.name)}</b></div><div class="list-item"><span>Username</span><b>@${esc(x.username)}</b></div><div class="list-item"><span>Stage</span><b>${esc(x.stage)}</b></div><div class="list-item"><span>Degree / class</span><b>${esc(x.degree)}</b></div><div class="list-item"><span>College / school</span><b>${esc(x.org)}</b></div><div class="list-item"><span>Target job</span><b>${esc(x.career)}</b></div></div>`)}${card(`<h3>🎨 Learning preferences</h3><p class="muted tiny">Choose how you prefer to learn. This affects presentation, not the underlying skill record.</p><div class="pills">${['Visual', 'Practice', 'Reading', 'Listening'].map(p => `<button class="pill pref" data-pref="${p}" type="button">${x.preferences.includes(p) ? '✓ ' : ''}${p}</button>`).join('')}</div><div class="section"><div><h3>Activity</h3><div class="muted tiny">${x.sessions} completed sessions · ${x.xp} XP · level ${x.level}</div></div></div><button class="btn danger" type="button" onclick="resetMyProgress()">RESET MY LOCAL PROGRESS</button>`)}</div>`; document.querySelectorAll('.pref').forEach(b => b.onclick = () => togglePref(b.dataset.pref)) }
+    function togglePref(p) { const x = u(); x.preferences = x.preferences.includes(p) ? x.preferences.filter(v => v !== p) : [...x.preferences, p]; if (!x.preferences.length) x.preferences = ['Practice']; save(); renderProfile() }
+    function openWhy() { const x = u(), g = gaps()[0]; document.getElementById('modalBox').innerHTML = `<div class="section" style="margin-top:0"><div><h2>Why this recommendation?</h2><div class="muted tiny">Transparent decision trail for ${esc(x.name)}</div></div><button class="btn alt" onclick="closeModal()">Close</button></div><div class="list"><div class="list-item"><span>Education</span><b>${esc(x.degree)}</b></div><div class="list-item"><span>Institution</span><b>${esc(x.org)}</b></div><div class="list-item"><span>Target role</span><b>${esc(x.career)}</b></div><div class="list-item"><span>Priority skill</span><b>${esc(g?.skill || '—')} · ${g?.score ?? 0}%</b></div><div class="list-item"><span>Role weight</span><b>${(g?.weight ?? 0).toFixed(1)}×</b></div></div><div class="card" style="margin-top:13px"><b>Rule</b><p class="muted tiny">EduBuddy prioritizes the largest role-weighted gap in the learner's existing record. A completed session changes the evidence and therefore can change the next recommendation.</p></div>`; document.getElementById('modal').classList.add('show') }
+    function closeModal() { document.getElementById('modal').classList.remove('show') }
+    document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal() };
+    function resetMyProgress() { if (!confirm('Reset this learner\'s XP, streak and session history? Skill records will stay.')) return; const x = u(); x.xp = 0; x.streak = 0; x.level = 1; x.hearts = 5; x.sessions = 0; x.history = []; save(); renderProfile(); renderHome(); renderReports(); toast('Progress reset; skill records kept') }
+
+    /* lesson engine */
+    function lessonBank(skill) {
+      const b = {
+        Python: { q: 'Which Python structure gives average O(1) lookup by key?', a: ['List', 'Dictionary', 'Tuple', 'String'], c: 1, why: 'Dictionaries use hashing for average constant-time key lookup.', easy: 'What does a Python dictionary store?', easyA: ['Key-value pairs', 'Only numbers', 'Only strings', 'Sorted indexes'], easyC: 0, apply: 'You need to find a user by ID repeatedly. Which structure is the natural first choice?', applyA: ['Dictionary keyed by ID', 'A list with nested loops', 'A tuple', 'A string'], applyC: 0 },
+        DSA: { q: 'For Two Sum, what is the key idea of the one-pass HashMap approach?', a: ['Sort then scan only', 'Store seen values and look for target-current', 'Use nested loops only', 'Always use recursion'], c: 1, why: 'Store each seen value; for the current value, check whether target-current is already stored.', easy: 'Why can a hash map help Two Sum?', easyA: ['Fast lookup of seen values', 'It sorts the array', 'It removes all duplicates', 'It always uses recursion'], easyC: 0, apply: 'If target = 10 and current value = 6, what complement should you look for?', applyA: ['4', '6', '10', '16'], applyC: 0 },
+        SQL: { q: 'Which clause filters rows before grouping?', a: ['ORDER BY', 'HAVING', 'WHERE', 'JOIN'], c: 2, why: 'WHERE filters rows before GROUP BY; HAVING filters groups after aggregation.', easy: 'Which SQL keyword filters individual rows?', easyA: ['WHERE', 'GROUP BY', 'ORDER BY', 'COUNT'], easyC: 0, apply: 'You only want orders above 100 before calculating an average. Which clause?', applyA: ['WHERE', 'HAVING', 'ORDER BY', 'JOIN'], applyC: 0 },
+        Backend: { q: 'What is a common reason to put authentication in backend middleware?', a: ['Reuse access checks across routes', 'Make HTML larger', 'Avoid all databases', 'Sort CSS'], c: 0, why: 'Middleware centralizes repeated request checks such as authentication and authorization.', easy: 'What does an API backend usually handle?', easyA: ['Business logic and data access', 'Only colors', 'Only images', 'Only keyboard input'], easyC: 0, apply: 'A protected /profile route needs a login check. Where is a reusable first place to put it?', applyA: ['Authentication middleware', 'CSS file', 'Database table name', 'Image folder'], applyC: 0 },
+        'Web Development': { q: 'Which HTTP method is commonly used to retrieve a resource?', a: ['GET', 'PATCH', 'DELETE', 'POST'], c: 0, why: 'GET is conventionally used to retrieve resources without changing server state.', easy: 'What does responsive design aim to do?', easyA: ['Adapt layout to screen sizes', 'Delete APIs', 'Encrypt passwords', 'Compile Python'], easyC: 0, apply: 'A browser requests a list of courses from an API. Which method is most typical?', applyA: ['GET', 'DELETE', 'PATCH', 'POST'], applyC: 0 },
+        JavaScript: { q: 'Which keyword creates a block-scoped variable that can be reassigned?', a: ['const', 'let', 'var only', 'static'], c: 1, why: 'let creates a block-scoped binding that can be reassigned; const cannot be reassigned.', easy: 'Which is block-scoped?', easyA: ['let', 'Only global variables', 'CSS', 'HTML'], easyC: 0, apply: 'A counter needs to change from 1 to 2. Which declaration fits?', applyA: ['let', 'const', 'className', 'import'], applyC: 0 },
+        'Problem Solving': { q: 'What is usually the best first step when a coding solution feels too slow?', a: ['Measure and identify the bottleneck', 'Rewrite everything randomly', 'Add more nested loops', 'Ignore input size'], c: 0, why: 'Understanding the bottleneck and input constraints guides the optimization.', easy: 'Why do input constraints matter?', easyA: ['They help choose an appropriate approach', 'They only affect UI', 'They are optional comments', 'They remove syntax errors'], easyC: 0, apply: 'An O(n²) solution times out on 1,000,000 items. What should you investigate first?', applyA: ['A lower-complexity approach', 'More print statements', 'More nested loops', 'A larger font'], applyC: 0 },
+        Communication: { q: 'What makes a technical explanation easier for another learner to follow?', a: ['Clear structure and a concrete example', 'More jargon', 'Longer sentences only', 'Skipping the reason'], c: 0, why: 'A simple structure plus an example makes the reasoning easier to follow and verify.', easy: 'What should you do first when teaching a technical idea?', easyA: ['State the core idea clearly', 'Use every technical term', 'Skip examples', 'Read code silently'], easyC: 0, apply: 'You explain a hash map. Which sequence is strongest?', applyA: ['Idea → why → example', 'Jargon → jargon → jargon', 'Code only', 'Example without explanation'], applyC: 0 },
+        'Git/GitHub': { q: 'What does a Git commit represent?', a: ['A saved snapshot of changes', 'A cloud server', 'A database table', 'A CSS rule'], c: 0, why: 'A commit records a snapshot of repository changes with metadata.', easy: 'What is Git mainly used for?', easyA: ['Version control', 'Image editing', 'Video streaming', 'Operating system updates'], easyC: 0, apply: 'You finish a small feature and want a checkpoint. What should you create?', applyA: ['A commit', 'A screenshot only', 'A new operating system', 'A browser tab'], applyC: 0 },
+        'Math/Statistics': { q: 'What does the mean represent?', a: ['The arithmetic average', 'The middle sorted value', 'The most frequent value', 'The range'], c: 0, why: 'The mean is the sum of values divided by the number of values.', easy: 'Which measure is the middle value after sorting?', easyA: ['Median', 'Mean', 'Mode', 'Variance'], easyC: 0, apply: 'For [2,4,6], what is the mean?', applyA: ['4', '2', '6', '12'], applyC: 0 }
+      }; return b[skill] || b['Problem Solving']
+    }
+    function startLesson() { const g = gaps()[0] || { skill: 'Problem Solving', score: 0 }; lesson = { skill: g.skill, score: g.score, step: 0, correct: 0, wrong: 0, xp: 0, answers: [], reflection: '', before: g.score }; go('lesson') }
+    function renderLesson() { const x = u(), b = lessonBank(lesson.skill || gaps()[0]?.skill || 'Problem Solving'); const steps = ['Learn', 'Quiz', 'Apply', 'Teach-back', 'Report']; if (!lesson.skill) { startLesson(); return } document.getElementById('lesson').innerHTML = `<div class="lesson-wrap"><div class="lesson-top"><div><div class="eyebrow">PERSONAL QUEST</div><h2 style="margin:4px 0">${esc(lesson.skill)}</h2><div class="muted tiny">${esc(x.career)} · ${esc(x.name)}</div></div><div class="row"><span class="hearts">${'♥'.repeat(Math.max(0, x.hearts))}${'♡'.repeat(Math.max(0, 5 - x.hearts))}</span><span class="xp">+${lesson.xp} XP</span></div></div><div class="lesson-progress">${steps.map((s, i) => `<i class="${i <= lesson.step ? 'on' : ''}"></i>`).join('')}</div>${lesson.step === 0 ? lessonLearn(b) : lesson.step === 1 ? lessonQuiz(b, false) : lesson.step === 2 ? lessonQuiz(b, true) : lesson.step === 3 ? lessonTeach() : lessonReportPreview()}</div>` }
+    function lessonLearn(b) { return `<div class="challenge"><div class="eyebrow">1 · LEARN</div><h1 style="margin:8px 0 12px">One idea. One example.</h1><p>${esc(b.why)}</p><div class="card" style="margin-top:15px"><b>Remember this</b><p class="muted tiny" style="margin-bottom:0">Don't memorize the sentence. Be able to explain why the approach works and when you would use it.</p></div><button class="btn" style="width:100%;margin-top:17px" onclick="lessonNext(20)">I UNDERSTAND →</button></div>` }
+    function lessonQuiz(b, apply) { const q = apply ? b.apply : b.q; const a = apply ? b.applyA : b.a; const c = apply ? b.applyC : b.c; return `<div class="challenge"><div class="eyebrow">${apply ? '3 · APPLY' : '2 · QUIZ'}</div><h2 style="margin-top:8px">${esc(q)}</h2><div class="answers">${a.map((v, i) => `<button class="answer" data-answer="${i}" type="button">${esc(v)}</button>`).join('')}</div><div id="lessonFeedback"></div></div>` }
+    function bindAnswer(b, apply) { document.querySelectorAll('[data-answer]').forEach(btn => btn.onclick = () => { if (document.querySelector('[data-answer].correct,[data-answer].wrong')) return; const chosen = Number(btn.dataset.answer), correct = apply ? b.applyC : b.c; const ok = chosen === correct; btn.classList.add(ok ? 'correct' : 'wrong'); if (!ok) { u().hearts = Math.max(0, u().hearts - 1); lesson.wrong++; } else { lesson.correct++; lesson.xp += 35 } lesson.answers.push({ ok }); save(); const f = document.getElementById('lessonFeedback'); f.innerHTML = `<div class="feedback"><b>${ok ? '✨ Correct!' : '💡 Not quite.'}</b><p class="muted tiny">${ok ? esc(b.why) : `The correct answer is <b>${esc((apply ? b.applyA : b.a)[correct])}</b>. ${esc(b.why)}`}</p><button class="btn" onclick="lessonNext(10)">CONTINUE →</button></div>` }) }
+    function lessonNext(xp = 0) { lesson.xp += xp; lesson.step++; renderLesson(); const b = lessonBank(lesson.skill); if (lesson.step === 1 || lesson.step === 2) setTimeout(() => bindAnswer(b, lesson.step === 2), 0) }
+    function lessonTeach() { return `<div class="challenge"><div class="eyebrow">4 · TEACH-BACK</div><h2 style="margin-top:8px">Explain ${esc(lesson.skill)} in your own words.</h2><p class="muted tiny">Imagine another student asked you: “What is it, why does it help, and where would you use it?”</p><textarea id="teachText" rows="7" placeholder="Write your explanation here…"></textarea><button class="btn" style="width:100%;margin-top:13px" onclick="submitTeach()">CHECK MY EXPLANATION →</button><div id="teachFeedback"></div></div>` }
+    function submitTeach() { const t = document.getElementById('teachText').value.trim(); if (t.length < 20) return document.getElementById('teachFeedback').innerHTML = '<div class="feedback">Give a little more detail — at least one reason and one example.</div>'; const score = Math.min(100, 35 + (t.length > 60 ? 25 : 10) + (/because|why|reason/i.test(t) ? 20 : 0) + (/example|use|when|where/i.test(t) ? 20 : 0)); lesson.xp += score >= 70 ? 30 : 15; const skill = u().skills[lesson.skill] ?? 20; const gain = score >= 70 ? 6 : 3; u().skills[lesson.skill] = pct(skill + gain); save(); document.getElementById('teachFeedback').innerHTML = `<div class="feedback"><b>${score >= 70 ? '🌟 Strong explanation' : '👍 Good start'}</b><div class="bar" style="margin-top:9px"><i style="width:${score}%"></i></div><p class="muted tiny">${score >= 70 ? 'You gave enough reasoning and application detail.' : 'Next time, add why it works and a concrete example.'}</p><button class="btn" onclick="finishLesson(${score})">GENERATE MY REPORT →</button></div>` }
+    function finishLesson(teachScore) { const x = u(); const before = lesson.before; const after = pct((x.skills[lesson.skill] ?? before) + (lesson.correct >= 2 ? 4 : lesson.correct === 1 ? 2 : 0)); x.skills[lesson.skill] = after; const gain = Math.max(35, lesson.xp + 25); x.xp += gain; x.level = Math.floor(x.xp / 200) + 1; x.streak = (x.streak || 0) + 1; x.hearts = Math.max(3, x.hearts); x.sessions = (x.sessions || 0) + 1; const next = gaps()[0]?.skill || lesson.skill; const summary = lesson.correct >= 2 && teachScore >= 70 ? 'Strong evidence: correct practice plus a clear teach-back.' : lesson.wrong > 0 ? 'You have a concept to revisit; the next session will stay focused before increasing difficulty.' : 'You made progress; the next step is applied practice.'; x.history = x.history || []; x.history.push({ date: new Date().toLocaleString(), topic: lesson.skill, skill: lesson.skill, target: x.career, before, after, xp: gain, summary, next, quiz: lesson.correct, teach: teachScore }); save(); lesson.report = { before, after, gain, next, summary, teachScore }; lesson.step = 4; renderLesson(); renderHome(); renderSkills(); renderRoadmap(); renderReports() }
+    function lessonReportPreview() { const r = lesson.report; if (!r) return `<div class="challenge"><h2>Session complete</h2><button class="btn" onclick="go('home')">BACK TO TODAY</button></div>`; return `<div class="report-hero"><div class="eyebrow">SESSION COMPLETE</div><h1 style="margin:8px 0">Nice work, ${esc(u().name)} 🎉</h1><p class="muted">This result is now part of your learner record.</p><div class="stats" style="margin-top:14px"><div class="stat"><b>+${r.gain}</b><small>XP earned</small></div><div class="stat"><b>${r.before}% → ${r.after}%</b><small>${esc(lesson.skill)}</small></div><div class="stat"><b>${lesson.correct}</b><small>correct</small></div><div class="stat"><b>${r.teachScore}%</b><small>teach-back</small></div></div></div><div class="grid g2" style="margin-top:14px">${card(`<h3>📋 What changed</h3><p class="muted tiny">${esc(r.summary)}</p><div class="bar"><i style="width:${r.after}%"></i></div>`)}${card(`<h3>🧭 Next recommendation</h3><h3>${esc(r.next)}</h3><p class="muted tiny">Your next priority was recalculated after this session.</p>`)}</div><button class="btn" style="width:100%;margin-top:14px" onclick="go('reports')">VIEW ALL REPORTS →</button><button class="btn alt" style="width:100%;margin-top:8px" onclick="go('home')">BACK TO TODAY</button>` }
+
+    /* modal / initialization */
+    document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal() };
+    resetAuth(); renderDemoUsers();
+  </script>
+</body>
+
+</html>
